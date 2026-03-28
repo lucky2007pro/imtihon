@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | IT-Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900 underline decoration-blue-500 decoration-4">IT-Expert</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="{% url 'home' %}" class="hover:text-blue-600 transition">Home</a>
+                <a href="{% url 'about' %}" class="text-blue-600 border-b-2 border-blue-600 transition">About</a>
+                <a href="{% url 'service_list' %}" class="hover:text-blue-600 transition">Services</a>
+            </div>
+
+            <a href="{% url 'service_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full font-semibold transition flex items-center shadow-lg shadow-blue-200">
+                <i class="fas fa-plus-circle mr-2"></i> Create Service
+            </a>
+        </div>
+    </nav>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-blue-600 font-bold tracking-widest uppercase text-sm mb-4">Loyiha haqida</h2>
+                    <h1 class="text-4xl font-extrabold text-gray-900 mb-6">Raqamli kelajakni birgalikda quramiz</h1>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        **IT-Expert** platformasi — bu buyurtmachilar va malakali IT mutaxassislarini birlashtiruvchi zamonaviy ekotizimdir. Bizning maqsadimiz, tadbirkorlarga o'z bizneslarini raqamlashtirishda eng yaxshi yechimlarni topishga ko'maklashish, dasturchilarga esa o'z mahoratlarini namoyish etish uchun xavfsiz maydon yaratishdir.
+                    </p>
+                    <ul class="space-y-3 mb-8 text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i> Sifatli va tekshirilgan mutaxassislar</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i> Xavfsiz to'lov tizimi</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i> 24/7 Professional qo'llab-quvvatlash</li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Teamwork" class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-8 rounded-2xl hidden md:block">
+                        <p class="text-3xl font-bold italic">500+</p>
+                        <p class="text-sm opacity-80">Muvaffaqiyatli loyihalar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">Loyiha Muallifi</h2>
+
+            <div class="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-sm border border-gray-100 transition-all hover:shadow-xl">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full p-1 bg-gradient-to-tr from-blue-600 to-purple-500">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80" alt="Author" class="w-full h-full object-cover rounded-full border-4 border-white">
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-900">Jasur Abdullayev</h3>
+                <p class="text-blue-600 font-medium mb-4 italic">Full-stack Developer & UI/UX Designer</p>
+
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                    "Men 5 yildan buyon murakkab IT yechimlar ustida ishlayman. Ushbu platformani yaratishdan asosiy maqsadim — O'zbekistondagi IT-bozorini tartibga solish va yosh mutaxassislarga yo'l ochishdir."
+                </p>
+
+                <div class="flex justify-center space-x-4">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-50 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-50 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-50 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <h2 class="text-2xl font-bold mb-2 italic">IT-Expert</h2>
+                <p class="text-blue-300 text-sm">© 2026 Barcha huquqlar himoyalangan.</p>
+            </div>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

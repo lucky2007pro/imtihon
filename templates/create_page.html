@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Service | IT-Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .form-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">IT-Expert</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="{% url 'home' %}" class="hover:text-blue-600 transition">Home</a>
+                <a href="{% url 'about' %}" class="hover:text-blue-600 transition">About</a>
+                <a href="{% url 'service_list' %}" class="hover:text-blue-600 transition">Services</a>
+            </div>
+
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold border border-blue-200">
+                JA
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-12 md:py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto">
+
+                <a href="javascript:history.back()" class="inline-flex items-center text-gray-500 hover:text-blue-600 transition mb-8 group">
+                    <i class="fas fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition"></i>
+                    Ortga qaytish
+                </a>
+
+                <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+                    <div class="bg-blue-600 px-8 py-6 text-white">
+                        <h1 class="text-2xl font-bold">Yangi xizmat qo'shish</h1>
+                        <p class="text-blue-100 text-sm">Platformaga o'z xizmatingizni joylang va mijozlarni jalb qiling.</p>
+                    </div>
+
+                    <form method="post" class="p-8 space-y-6" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Xizmat nomi</label>
+                            {{ form.title }}
+                            {% if form.title.errors %}
+                                <span class="text-red-600 text-sm">{{ form.title.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Kategoriya</label>
+                                {{ form.category }}
+                                {% if form.category.errors %}
+                                    <span class="text-red-600 text-sm">{{ form.category.errors }}</span>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Boshlang'ich narx ($)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-3.5 text-gray-400 font-medium">$</span>
+                                    {{ form.price }}
+                                </div>
+                                {% if form.price.errors %}
+                                    <span class="text-red-600 text-sm">{{ form.price.errors }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Xizmat haqida batafsil</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                                <span class="text-red-600 text-sm">{{ form.description.errors }}</span>
+                            {% endif %}
+                        </div>
+
+                        <hr class="border-gray-100">
+
+                        <div class="flex items-center justify-end space-x-4 pt-4">
+                            <button type="button" onclick="window.history.back()"
+                                    class="px-8 py-3 rounded-xl text-gray-600 font-semibold hover:bg-gray-100 transition">
+                                Cancel
+                            </button>
+                            <button type="submit"
+                                    class="px-10 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition transform active:scale-95">
+                                Save Service
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-100 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400 text-sm">
+            © 2026 IT-Expert Dashboard. Barcha xizmatlar moderator tomonidan tekshiriladi.
+        </div>
+    </footer>
+
+    <style>
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            @apply w-full px-4 py-3 rounded-xl border border-gray-200 outline-none transition form-input;
+        }
+    </style>
+</body>
+</html>

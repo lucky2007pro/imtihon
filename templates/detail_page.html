@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details | IT-Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">IT-Expert</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="{% url 'home' %}" class="hover:text-blue-600 transition">Home</a>
+                <a href="{% url 'about' %}" class="hover:text-blue-600 transition">About</a>
+                <a href="{% url 'service_list' %}" class="hover:text-blue-600 transition">Management</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-500 hover:text-blue-600"><i class="far fa-bell text-xl"></i></button>
+                <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">JA</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-10">
+
+        <a href="{% url 'service_list' %}" class="flex items-center text-gray-500 hover:text-blue-600 transition mb-8 group">
+            <i class="fas fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition"></i>
+            Ro'yxatga qaytish
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+            <div class="lg:col-span-2 space-y-8">
+                <div class="rounded-3xl overflow-hidden shadow-lg h-96 relative">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+                         alt="{{ service.title }}" class="w-full h-full object-cover">
+                    <div class="absolute top-6 left-6">
+                        <span class="bg-blue-600 text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-lg">
+                            <i class="fas fa-laptop-code mr-2"></i> {{ service.category.name }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">{{ service.title }}</h1>
+
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Xizmat haqida batafsil</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">{{ service.description }}</p>
+
+                    <hr class="my-8 border-gray-100">
+
+                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                        <span><i class="fas fa-calendar mr-2 text-blue-600"></i> {{ service.created_at|date:"d.m.Y H:i" }}</span>
+                        <span><i class="fas fa-tag mr-2 text-blue-600"></i> {{ service.category.name }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 sticky top-28">
+                    <div class="text-center mb-8">
+                        <p class="text-gray-500 font-medium mb-1">Xizmat narxi</p>
+                        <h2 class="text-5xl font-black text-blue-600">${{ service.price }}</h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <a href="{% url 'service_update' service.pk %}" class="w-full flex items-center justify-center bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-bold transition shadow-lg shadow-amber-100">
+                            <i class="fas fa-edit mr-2"></i> Tahrirlash
+                        </a>
+
+                        <a href="{% url 'service_delete' service.pk %}" class="w-full flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 py-4 rounded-2xl font-bold transition">
+                            <i class="fas fa-trash-alt mr-2"></i> O'chirish
+                        </a>
+                    </div>
+
+                    <hr class="my-8 border-gray-100">
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Muddat:</span>
+                            <span class="font-bold text-gray-700">10-15 kun</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Kategoriya:</span>
+                            <span class="font-bold text-gray-700">Web Development</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">ID raqami:</span>
+                            <span class="font-bold text-gray-700">#SERV-001</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 rounded-3xl p-6 flex items-center space-x-4 border border-blue-100">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80"
+                         class="w-12 h-12 rounded-full object-cover shadow-sm" alt="Owner">
+                    <div>
+                        <p class="text-xs text-blue-500 font-bold uppercase tracking-wider">Muallif</p>
+                        <p class="font-bold text-gray-900">Jasur Abdullayev</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-10 mt-12 text-center">
+        <p class="text-gray-400 text-sm">© 2026 IT-Expert Platform. Barcha xizmatlar kafolatlangan.</p>
+    </footer>
+
+    <script>
+        function handleDelete() {
+            if(confirm("Ushbu xizmatni o'chirishga aminmisiz? Bu amalni ortga qaytarib bo'lmaydi.")) {
+                alert("Xizmat o'chirildi!");
+                window.location.href = 'list.html';
+            }
+        }
+    </script>
+
+</body>
+</html>
